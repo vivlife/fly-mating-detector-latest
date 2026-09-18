@@ -1,0 +1,28 @@
+video_key,video_filename,condition_minutes,fly_length_px,declared_true_count,ground_truth_complete,record_type,mating_number,start_s,end_s,expected_stimulus,expected_stimulus_s,linked_observed_stimulus_s,observed_stimulus_s,annotation,source_workbook,source_row
+9_8min,9_8min_20260720_185701_026657.mp4,8,31.240998703626616,3,0,true_mating,1,1083,2418,deliver,1563,,,Complete labeled true mating,satiety_8min.xlsx,13
+9_8min,9_8min_20260720_185701_026657.mp4,8,31.240998703626616,3,0,false_positive_marker,,2764,,must_not_deliver,,3255.274663,,Human-marked false event beginning at 46:04; its historical false vibration was at 54:15,satiety_8min.xlsx,13
+9_8min,9_8min_20260720_185701_026657.mp4,8,31.240998703626616,3,0,observed_stimulus,,,,,,,1564.030695,Historical physical vibration,satiety_8min.xlsx,13
+9_8min,9_8min_20260720_185701_026657.mp4,8,31.240998703626616,3,0,observed_stimulus,,,,,,,3255.274663,Historical false physical vibration linked to the 46:04 marker,satiety_8min.xlsx,13
+9_8min,9_8min_20260720_185701_026657.mp4,8,31.240998703626616,3,0,observed_stimulus,,,,,,,5905.553681,Historical physical vibration in incompletely labeled portion,satiety_8min.xlsx,13
+9_8min,9_8min_20260720_185701_026657.mp4,8,31.240998703626616,3,0,observed_stimulus,,,,,,,7023.288884,Historical physical vibration in incompletely labeled portion,satiety_8min.xlsx,13
+mating89,mating89_20260720_150730_151663.mp4,3,28.844410203711913,6,1,true_mating,1,601,791,deliver,781,,,Complete labeled true mating,satiety_3min.xlsx,12
+mating89,mating89_20260720_150730_151663.mp4,3,28.844410203711913,6,1,true_mating,2,1613,1795,deliver,1793,,,Complete labeled true mating,satiety_3min.xlsx,12
+mating89,mating89_20260720_150730_151663.mp4,3,28.844410203711913,6,1,true_mating,3,2585,2813,deliver,2765,,,Complete labeled true mating,satiety_3min.xlsx,12
+mating89,mating89_20260720_150730_151663.mp4,3,28.844410203711913,6,1,true_mating,4,4506,4916,deliver,4686,,,Complete labeled true mating,satiety_3min.xlsx,12
+mating89,mating89_20260720_150730_151663.mp4,3,28.844410203711913,6,1,true_mating,5,5429,5748,deliver,5609,,,Complete labeled true mating,satiety_3min.xlsx,12
+mating89,mating89_20260720_150730_151663.mp4,3,28.844410203711913,6,1,true_mating,6,7387,,deliver,7567,,,Mating start is labeled; recording ended before a human end time was available but after the 3-minute due time,satiety_3min.xlsx,12
+mating89,mating89_20260720_150730_151663.mp4,3,28.844410203711913,6,1,observed_stimulus,,,,,,,784.518870,Historical physical vibration,satiety_3min.xlsx,12
+mating89,mating89_20260720_150730_151663.mp4,3,28.844410203711913,6,1,observed_stimulus,,,,,,,1798.844125,Historical physical vibration,satiety_3min.xlsx,12
+mating89,mating89_20260720_150730_151663.mp4,3,28.844410203711913,6,1,observed_stimulus,,,,,,,2776.700051,Historical physical vibration,satiety_3min.xlsx,12
+mating89,mating89_20260720_150730_151663.mp4,3,28.844410203711913,6,1,observed_stimulus,,,,,,,4704.829739,Historical physical vibration,satiety_3min.xlsx,12
+mating89,mating89_20260720_150730_151663.mp4,3,28.844410203711913,6,1,observed_stimulus,,,,,,,5634.545727,Historical physical vibration,satiety_3min.xlsx,12
+mating89,mating89_20260720_150730_151663.mp4,3,28.844410203711913,6,1,observed_stimulus,,,,,,,7606.407540,Historical physical vibration,satiety_3min.xlsx,12
+26_8min,26_8min_20260721_123121_771046.mp4,8,30.77661449867415,5,1,true_mating,1,30,1293,deliver,510,,,Complete labeled true mating,satiety_8min.xlsx,24
+26_8min,26_8min_20260721_123121_771046.mp4,8,30.77661449867415,5,1,true_mating,2,1346,1827,deliver,1826,,,Complete labeled true mating,satiety_8min.xlsx,24
+26_8min,26_8min_20260721_123121_771046.mp4,8,30.77661449867415,5,1,true_mating,3,2376,2860,deliver,2856,,,Complete labeled true mating,satiety_8min.xlsx,24
+26_8min,26_8min_20260721_123121_771046.mp4,8,30.77661449867415,5,1,true_mating,4,3606,4330,deliver,4086,,,Workbook says no vibration without an early-end qualifier; per scoring rule this is a program failure unless model evidence was absent,satiety_8min.xlsx,24
+26_8min,26_8min_20260721_123121_771046.mp4,8,30.77661449867415,5,1,true_mating,5,7684,8789,deliver,8164,,,Complete labeled true mating,satiety_8min.xlsx,24
+26_8min,26_8min_20260721_123121_771046.mp4,8,30.77661449867415,5,1,observed_stimulus,,,,,,,517.265503,Historical physical vibration,satiety_8min.xlsx,24
+26_8min,26_8min_20260721_123121_771046.mp4,8,30.77661449867415,5,1,observed_stimulus,,,,,,,1828.250762,Historical physical vibration,satiety_8min.xlsx,24
+26_8min,26_8min_20260721_123121_771046.mp4,8,30.77661449867415,5,1,observed_stimulus,,,,,,,2866.007674,Historical physical vibration,satiety_8min.xlsx,24
+26_8min,26_8min_20260721_123121_771046.mp4,8,30.77661449867415,5,1,observed_stimulus,,,,,,,8198.550361,Historical physical vibration,satiety_8min.xlsx,24

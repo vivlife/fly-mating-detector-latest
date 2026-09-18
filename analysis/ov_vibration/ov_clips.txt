@@ -1,0 +1,37 @@
+FRAMES TO HARVEST -- exact video file and timestamp for every diagnosed failure
+
+ov5  BLIND  true#11
+    from : ov5_20260726_170356_341731_v2.mp4 @ 1:55:55
+    to   : ov5_20260726_170356_341731_v2.mp4 @ 2:11:54
+    why  : model lost the pair 2:12 + 0:58 + 0:39; record died at 5:35 -> no buzz
+
+ov6  BLIND  true#9
+    from : ov6_20260726_170628_824414_v2.mp4 @ 2:38:01
+    to   : ov6_20260726_170628_824414_v2.mp4 @ 2:51:23
+    why  : model lost the pair 1:22 + 1:17; 3 records over one mating
+
+ov7  BLIND  true#5
+    from : ov7_20260726_170957_286231_v1.mp4 @ 2:24:22
+    to   : ov7_20260726_170957_286231_v1.mp4 @ 2:40:06
+    why  : 1:46 blackout split the mating -> +1 count, buzz at 15:45
+
+ov5  BLIND  true#14
+    from : ov5_20260726_170356_341731_v3.mp4 @ 1:05:21
+    to   : ov5_20260726_170356_341731_v3.mp4 @ 1:15:08
+    why  : 0:36 blackout, 2 records
+
+ov2  BLIND  true#6
+    from : ov2_20260726_165655_202646_v1.mp4 @ 2:58:04
+    to   : ov2_20260726_165655_202646_v2.mp4 @ 0:14:35
+    why  : 0:32 blackout, 2 records
+
+ov6  PHANTOM ev17
+    from : ov6_20260726_170628_824414_v2.mp4 @ 1:49:40
+    to   : ov6_20260726_170628_824414_v2.mp4 @ 1:55:12
+    why  : 5:33 counted mating with no true mating under it (evidence 0.90)
+
+ov6  PHANTOM ev25
+    from : ov6_20260726_170628_824414_v3.mp4 @ 2:08:09
+    to   : ov6_20260726_170628_824414_v3.mp4 @ 2:21:11
+    why  : 13:03 counted mating with no true mating under it (evidence 0.76)
+

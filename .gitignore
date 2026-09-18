@@ -1,0 +1,37 @@
+# Model weights and engines are large. Local checkpoints belong under models/,
+# and TensorRT .engine files must be rebuilt on the machine that will run them.
+# NEWEST.pt is intentionally tracked as the current source checkpoint.
+*.pt
+!models/NEWEST.pt
+*.engine
+*.onnx
+
+# Video clips and session recordings
+*.mp4
+*.avi
+*.mov
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Local credentials and configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Session output (logs, summaries, spreadsheets the program writes at runtime)
+*.log
+*_summary.json
+*.xlsx
+
+# OS junk
+.DS_Store

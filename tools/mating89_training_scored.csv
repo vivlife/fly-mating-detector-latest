@@ -1,0 +1,12 @@
+video_key,video_filename,declared_true_count,ground_truth_complete,stimulus_log_complete,record_type,mating_number,start_s,end_s,observed_stimulus_s,stimulus_duration_s,annotation
+mating89,mating89_20260720_150730_151663.mp4,6,0,1,true_mating,1,601,791,,,Complete human-scored mating
+mating89,mating89_20260720_150730_151663.mp4,6,0,1,true_mating,2,1613,1795,,,Complete human-scored mating
+mating89,mating89_20260720_150730_151663.mp4,6,0,1,true_mating,3,2585,2813,,,Complete human-scored mating
+mating89,mating89_20260720_150730_151663.mp4,6,0,1,true_mating,4,4506,4916,,,Complete human-scored mating
+mating89,mating89_20260720_150730_151663.mp4,6,0,1,true_mating,5,5429,5748,,,Complete human-scored mating
+mating89,mating89_20260720_150730_151663.mp4,6,0,1,observed_stimulus,,,,784.518870,9.5,Historical physical vibration
+mating89,mating89_20260720_150730_151663.mp4,6,0,1,observed_stimulus,,,,1798.844125,9.5,Historical physical vibration
+mating89,mating89_20260720_150730_151663.mp4,6,0,1,observed_stimulus,,,,2776.700051,9.5,Historical physical vibration
+mating89,mating89_20260720_150730_151663.mp4,6,0,1,observed_stimulus,,,,4704.829739,9.5,Historical physical vibration
+mating89,mating89_20260720_150730_151663.mp4,6,0,1,observed_stimulus,,,,5634.545727,9.5,Historical physical vibration
+mating89,mating89_20260720_150730_151663.mp4,6,0,1,observed_stimulus,,,,7606.407540,9.5,Historical physical vibration after the unfinished sixth mating began

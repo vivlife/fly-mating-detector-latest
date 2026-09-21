@@ -1,137 +1,127 @@
-# aviv_mating
+# Fly mating detector
 
-This repository contains the live Jetson program, offline replay tools, validation scripts, model
-notes, and operator documentation for `aviv_mating`. The live program uses one
-mating-pair model. It does not need the old `green_courtship.pt` fly model.
+`aviv_mating` is the Jetson program for following repeated matings in a chamber with one male and
+multiple females. A YOLO model detects mating pairs in video frames. The program combines those
+detections over time to confirm mating events, schedule vibrations or optogenetic stimulation,
+and save the session's mating history.
 
-The source tree keeps the live program, its validation tools, and the documented OV diagnosis and
-dual-model harvesting workflows. Biological discussion notes, saved analysis outputs, and separate
-historical frame-labeling pipelines were removed from the current tree on September 20, 2026.
-They remain recoverable in [the pre-cleanup commit](https://github.com/vivlife/fly-mating-detector-latest/tree/47e3334f24737cfa57394a95e7f06ee34c39b17a).
+This repository contains the live program, `NEWEST.pt`, experiment launchers, and the tools used
+to replay recordings, check scoring, and collect images for further model training.
 
-This repository combines the existing main branch through August 17, 2026 with the September 3
-live GUI update from the `aviv_mating` deployment. Pulse count, pulse length, and between-pulse gaps
-are editable in the GUI. See [`SOURCE_COMMIT.txt`](SOURCE_COMMIT.txt) for the exact source revisions
-and files carried over. The original repository and local source folders were left unchanged.
+## Start an experiment
 
-## Current state
+Use a Jetson with the lab's working camera, Arduino, and Python environment. The environment needs
+Jetson-compatible PyTorch and Ultralytics, along with OpenCV, NumPy, pandas, Pillow, pyserial, openpyxl,
+and Tkinter. Do not replace the Jetson's CUDA or TensorRT installation immediately before a run.
 
-This table separates the current package from older folders that may still exist on a Jetson:
+For deployment-package installation and camera checks, follow
+[JETSON_START_HERE.md](JETSON_START_HERE.md).
 
-| Item | State on September 18, 2026 |
+From the repository or extracted `aviv_mating` folder, launch:
+
+```bash
+python3 simple.py
+```
+
+Alternatively, open `simple.py` in VS Code and click **Run Python File**. Select the Python
+interpreter configured for the Jetson. The launcher passes that interpreter to the live program.
+
+1. Choose the control or stimulus settings in the setup window.
+2. In the live GUI, load the mating model and start the camera stream.
+3. Complete the fly-length calibration, then enter the experiment name and output folder.
+4. Check the mating targets, vibration timing, pulse pattern, and optogenetic settings.
+5. Click **Start Experiment**. End the session with **Stop & Save** and wait for saving to finish.
+
+Control mode in `simple.py` turns off both vibration and optogenetics. To open the full GUI directly,
+run `python3 custom_experiment.py`, or launch `bash run_main.sh` from the terminal.
+
+## Experiment presets
+
+Open a preset in VS Code and click **Run Python File**, or run it with `python3`.
+Review its settings in the GUI before starting.
+
+| Launcher | Preset |
 | --- | --- |
-| Current code and Jetson package name | `aviv_mating` |
-| Current source | August 17 main branch plus September 3 live GUI update, recorded in `SOURCE_COMMIT.txt` |
-| Current source detector | [`models/NEWEST.pt`](models/README.md) |
-| Earlier package names | Historical snapshots; do not use them as names for current code |
-| Earlier detector | `WITHOUT.pt` |
+| `simple.py` | Basic setup form for controls, vibration, optogenetics, and stopping |
+| `custom_experiment.py` | Full GUI with editable protocol settings |
+| `vibration_8min_into_every_mating.py` | Vibration eight minutes into every valid mating |
+| `vibration_8min_into_odd_matings.py` | Vibration eight minutes into odd-numbered valid matings |
+| `vibration_8min_into_even_matings.py` | Vibration eight minutes into even-numbered valid matings |
+| `vibration_30s_after_first_5_then_8min_into_6th.py` | Vibration 30 seconds after matings 1-5, then eight minutes into mating 6 |
+| `vibration_30s_after_each_except_8min_every_6th_overnight.py` | Repeat that six-mating pattern until manually stopped |
+| `six_mating_vibration_optional_opto.py` | One six-mating block with editable optogenetics |
 
-Do not infer which code or model ran from an outer folder name.
-[`PROJECT_MASTER_HANDOFF.md`](PROJECT_MASTER_HANDOFF.md) records the logic, hashes, protocols,
-validation history, and remaining limits in one file.
+The named experiment presets use the shared `run_main.sh` profile through their shell wrappers.
+See [CUSTOM_MATE.md](docs/CUSTOM_MATE.md) for schedule syntax and
+[OVERNIGHT_RUN.md](docs/OVERNIGHT_RUN.md) for long sessions and recording rotation.
 
-## Start here
+## Model and live settings
 
-- [`PROJECT_MASTER_HANDOFF.md`](PROJECT_MASTER_HANDOFF.md): self-contained project transfer for a
-  lab member or an LLM without source or terminal access.
-- [`JETSON_START_HERE.md`](JETSON_START_HERE.md): short installation and launch checklist for the
-  `aviv_mating` Jetson package.
-- [`docs/JETSON_RUN_GUIDE.md`](docs/JETSON_RUN_GUIDE.md): camera checks, GUI setup, live operation,
-  outputs, and shutdown.
-- [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md): frame flow, mating identity, validity, and stimulus
-  logic.
-- [`docs/CUSTOM_MATE.md`](docs/CUSTOM_MATE.md): vibration and optogenetic schedule syntax.
-- [`docs/OV_VIBRATION_DIAGNOSIS.md`](docs/OV_VIBRATION_DIAGNOSIS.md): the July 28 odd/even protocol
-  failure analysis and the reason `NEWEST.pt` was trained.
-- [`docs/DUAL_MODEL_OVERNIGHT_HARVEST.md`](docs/DUAL_MODEL_OVERNIGHT_HARVEST.md): compare WITHOUT and
-  NEWEST while mining low-confidence matings and post-mating false positives from segmented runs.
-- [`docs/SATIETY8_LATER_DUAL_HARVEST.md`](docs/SATIETY8_LATER_DUAL_HARVEST.md): run the later scored
-  eight-minute recordings through both 5070 models without repeating earlier harvests.
-- [`docs/README.md`](docs/README.md): index of the remaining guides and investigations.
+The live program uses one mating-pair detector. The included checkpoint is
+[`models/NEWEST.pt`](models/NEWEST.pt); it does not require a separate fly detector.
 
-## Repository layout
+Unless a model is explicitly selected, the launcher prefers a local `NEWEST_fp16.engine` when
+present, then the included `NEWEST.pt`. TensorRT engines must be built for the target Jetson.
+Windows RTX 5070 engines are not portable to the Jetson. Model history and checksums are in
+[models/README.md](models/README.md).
 
-| Path | Contents |
-| --- | --- |
-| `mating_detector_v7/` | Live GUI, camera and hardware control, model inference, mating state machine, output writers, offline runner, and tests |
-| `docs/` | Operator guides, architecture notes, incident reviews, and validation procedures |
-| `analysis/` | Reproducible investigations that are not part of the live process |
-| `models/` | Current checkpoint, checksum, and model lineage notes |
-| `tools/` | Replay, validation, comparison, and frame-harvesting utilities |
-| `simple.py` | Small setup window for control status, vibration timing/targets, optogenetics, and manual-stop mode |
-| `custom_experiment.py` | VS Code Play launcher for a fully editable GUI session |
-| `vibration_30s_after_first_5_then_8min_into_6th.py` | VS Code Play launcher for one six-mating block |
-| `vibration_30s_after_each_except_8min_every_6th_overnight.py` | VS Code Play launcher that repeats six-mating blocks until manual stop |
-| `vibration_8min_into_odd_matings.py` / `vibration_8min_into_even_matings.py` | VS Code Play launchers for alternating valid matings |
-| `vibration_8min_into_every_mating.py` | VS Code Play launcher for every valid mating |
-| `six_mating_vibration_optional_opto.py` | VS Code Play launcher for one six-mating block with editable optogenetics |
-| `run_main.sh` | Base fixed-10-FPS Jetson profile |
+The shared profile requests 640 x 480 MJPEG at 10 FPS. It uses an eight-second confirmation window
+with 80% detection coverage and a separate end-checking process. Vibration pulse count, duration,
+and gaps are editable in the GUI; the default is ten 500 ms pulses with nine 500 ms gaps
+(9.5 seconds total). The launcher leaves camera exposure, gain, and white balance unchanged.
 
-The Python files are the operator-facing launchers. Each one calls the shell profile with the same
-descriptive name and reuses the interpreter selected in VS Code.
+For the full confirmation, validity, and post-stimulus rules, see
+[ARCHITECTURE.md](docs/ARCHITECTURE.md). Displayed detection boxes are not written into the raw
+experiment video.
 
-## Run from VS Code
+## Saved outputs
 
-Open the `aviv_mating` folder in VS Code:
+Each session uses one timestamped filename prefix:
 
-1. open `simple.py` for a basic setup form, or open the named `.py` preset;
-2. click the **Run Python File** triangle in the upper-right corner;
-3. complete the camera, calibration, name, and output-folder fields in the GUI.
-
-The wrapper uses the same fixed-10-FPS pair-only profile as a terminal launch. The current source
-launcher selects `models/NEWEST.pt` by default.
-
-## Live defaults
-
-`run_main.sh` selects the tested live profile:
-
-- 640 × 480 MJPEG capture at a fixed 10 FPS;
-- pair-only inference with one `.pt` or same-Jetson `.engine`;
-- pair confidence and sustain confidence of 0.35;
-- eight seconds of persistence, 80% required coverage, and a 0.6-second bridge for brief gaps;
-- 50-second rolling end window with a 70% pair-coverage requirement;
-- 240-second normal validity floor;
-- 120-second stimulated floor only after a qualifying during-mating vibration;
-- GUI-editable pulse count, pulse length, and optional gaps, defaulting to ten 500 ms pulses with
-  nine 500 ms gaps (9.5 seconds total);
-- current-frame evidence plus 70% of the previous five seconds before a scheduled live stimulus;
-- no launcher-written exposure, gain, white-balance, or dynamic-framerate controls.
-
-All biological windows are configured in seconds and converted using the session FPS. Colored GUI
-boxes are a display of current evidence; they are not a separate classifier and are not written into
-the raw experiment video.
-
-## Quick Jetson launch
-
-For the current `aviv_mating` bundle, open the folder in VS Code and click Play on `simple.py` or a
-named experiment file. Open `custom_experiment.py` when you want every field exposed in the full
-GUI. Older `b_mate` and `c_mate` folders remain historical deployments and should not be mixed with
-this package.
-
-The GUI accepts a compatible `.pt` or TensorRT `.engine`. A Jetson engine must be built on
-the target Jetson; a Windows RTX 5070 engine is not portable to it.
-
-## Session outputs
-
-Each session uses one timestamped prefix:
-
-- `.mp4`, or `_v1.mp4`, `_v2.mp4`, and so on for segmented recording;
-- `.log` for decisions and hardware messages;
-- `_summary.json` for atomic checkpoints and the final machine-readable record;
+- `.mp4`, or numbered `_v1.mp4`, `_v2.mp4` segments for longer recordings;
+- `.log` for program and hardware messages;
+- `_summary.json` for session records and periodic checkpoints;
 - `.xlsx` for mating, stimulus, and movement tables.
 
-The JSON is created before recording and checkpointed during the session. Check
-`artifacts.integrity` before treating a run as complete.
+Check `artifacts.integrity` in the summary before treating a recording as complete. Keep videos
+and their matching summaries together when using the offline tools.
 
-## Validate changes
+## Guides and offline tools
 
-From the repository root:
+- [Jetson run guide](docs/JETSON_RUN_GUIDE.md): camera checks, GUI operation, outputs, and shutdown.
+- [Architecture](docs/ARCHITECTURE.md): frame processing, mating identity, validity, and stimulus logic.
+- [Custom schedules](docs/CUSTOM_MATE.md): vibration and optogenetic schedule syntax.
+- [OV vibration diagnosis](docs/OV_VIBRATION_DIAGNOSIS.md): the July 28 odd/even protocol failure
+  investigation and why `NEWEST.pt` was trained.
+- [Dual-model overnight harvest](docs/DUAL_MODEL_OVERNIGHT_HARVEST.md): compare WITHOUT and NEWEST
+  while collecting low-confidence mating frames and post-mating false-positive candidates.
+- [Later eight-minute harvest](docs/SATIETY8_LATER_DUAL_HARVEST.md): process the later scored
+  recordings without repeating earlier harvests.
+- [Documentation index](docs/README.md): all remaining operating, validation, and investigation guides.
+- [Project handoff](PROJECT_MASTER_HANDOFF.md): detailed logic, model history, and validation notes.
+
+The live package is in `mating_detector_v7/`. Optional replay and harvesting utilities are in
+`tools/`; OV investigation scripts are in `analysis/ov_vibration/`. These offline workflows
+require their own recordings, ground-truth files, and, where specified, locally built models or
+engines. They are not needed to start a live experiment.
+
+## Development checks
+
+From the repository root, use a Python environment with the test dependencies installed:
 
 ```bash
 python3 -m pytest -q
 python3 -m compileall -q mating_detector_v7 tools analysis/ov_vibration
 ```
 
-Any change to confirmation order, rejoin bounds, validity, valid-mating numbering, or stimulus
-bookkeeping needs a regression test that describes the biological scenario. Internal tracker IDs
-must never be used as experimental mating numbers.
+Changes to mating confirmation, rejoining, valid-mating numbering, or stimulus timing should have
+regression tests. Passing software tests does not replace a camera and hardware check on the Jetson.
+
+## Source history
+
+This repository combines the August 17 source with the September 3 live GUI update from
+`aviv_mating`. [SOURCE_COMMIT.txt](SOURCE_COMMIT.txt) records the imported revisions.
+The original repository and deployed `aviv_mating` folder are separate from this checkout.
+
+Files removed during the repository cleanup remain available in
+[Git history](https://github.com/vivlife/fly-mating-detector-latest/tree/47e3334f24737cfa57394a95e7f06ee34c39b17a).

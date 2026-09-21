@@ -15,6 +15,9 @@ Same validation split:
 | `NEWEST.pt` | 0.8730 | 0.9307 | 0.9595 | 0.4709 |
 | deployed `WITHOUT.pt` | 0.8633 | 0.9158 | 0.9396 | 0.3863 |
 
+The saved fine-tuning arguments, metrics table, and plot remain available in
+[the pre-cleanup training record](https://github.com/vivlife/fly-mating-detector-latest/tree/47e3334f24737cfa57394a95e7f06ee34c39b17a/analysis/ov_vibration/finetune_updated_run).
+
 `NEWEST.pt` removed the 1:46 detector blackout that split true mating 5 in the full ov7 replay. It
 produced five valid records for five true matings with no spurious record in that three-hour
 segment.

@@ -4,6 +4,11 @@ This repository contains the live Jetson program, offline replay tools, validati
 notes, and operator documentation for `aviv_mating`. The live program uses one
 mating-pair model. It does not need the old `green_courtship.pt` fly model.
 
+The source tree keeps the live program, its validation tools, and the documented OV diagnosis and
+dual-model harvesting workflows. Biological discussion notes, saved analysis outputs, and separate
+historical frame-labeling pipelines were removed from the current tree on September 20, 2026.
+They remain recoverable in [the pre-cleanup commit](https://github.com/vivlife/fly-mating-detector-latest/tree/47e3334f24737cfa57394a95e7f06ee34c39b17a).
+
 This repository combines the existing main branch through August 17, 2026 with the September 3
 live GUI update from the `aviv_mating` deployment. Pulse count, pulse length, and between-pulse gaps
 are editable in the GUI. See [`SOURCE_COMMIT.txt`](SOURCE_COMMIT.txt) for the exact source revisions

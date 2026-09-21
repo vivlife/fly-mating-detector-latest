@@ -14,14 +14,6 @@ document to upload when an LLM has no repository, terminal, or neighboring file 
   disk-space guard.
 - [`JETSON_TEST.md`](JETSON_TEST.md): short hardware and stimulus-continuity test.
 
-## Biological interpretation
-
-- [`BIOLOGICAL_TAKEAWAYS_PLAIN_LANGUAGE.md`](BIOLOGICAL_TAKEAWAYS_PLAIN_LANGUAGE.md):
-  conversational explanation of the ten main biological takeaways and the overall project meaning.
-- [`BIOLOGICAL_INTERPRETATION_EVIDENCE_AND_LIMITS.md`](BIOLOGICAL_INTERPRETATION_EVIDENCE_AND_LIMITS.md):
-  detailed findings, context-specific habituation framework, individual differences, claim
-  boundaries, and experiments needed to separate the remaining explanations.
-
 ## Runtime design
 
 - [`ARCHITECTURE.md`](ARCHITECTURE.md): frame flow, mating identity, count rules, and module map.

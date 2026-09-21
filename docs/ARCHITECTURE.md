@@ -341,7 +341,6 @@ human inspection only and do not feed back into scoring.
 | `tools/compare_pair_transition_replays.py` | Compares the stable baseline with transition handoff on cached detections. |
 | `tools/validate_satiety_5070.py` | Scores selected satiety videos and separates model-evidence failures from logic failures. |
 | `tools/harvest_safe_retraining_frames.py` | Harvests human-review-only positives and conservative negative candidates. |
-| `tools/harvest_hard_examples.py` | Historical hard-example harvester retained for reproducibility. |
 
 ## Tests and invariants
 

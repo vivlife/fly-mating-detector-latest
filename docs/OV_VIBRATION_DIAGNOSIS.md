@@ -244,7 +244,9 @@ python3 clips_ov.py                     # session time -> video file and timesta
 python3 harvest_blind_gaps.py --videos <dir>   # cut clips + pull retraining frames
 ```
 
-Saved output from this run is in `ov_diagnosis.txt`, `ov_gaps.txt`, and `ov_clips.txt`.
+The saved outputs `ov_diagnosis.txt`, `ov_gaps.txt`, and `ov_clips.txt` are retained in
+[the pre-cleanup source snapshot](https://github.com/vivlife/fly-mating-detector-latest/tree/47e3334f24737cfa57394a95e7f06ee34c39b17a/analysis/ov_vibration).
+The current tree keeps the scripts used to reproduce those outputs.
 Add a session by dropping its `_summary.json` and `.log` into `ovlogs/` and adding a row to
 the xlsx; the scripts pick it up automatically.
 

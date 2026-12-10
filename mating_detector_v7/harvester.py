@@ -8,9 +8,8 @@ frames from inside confirmed matings, high-confidence pair boxes from outside
 those matings, a CSV describing every selected frame, and a short summary.
 
 Selection enforces a minimum time gap and visual diversity so adjacent,
-near-identical frames do not dominate the retraining set. The standalone tools in
-``tools/`` should be used when human ground truth or holdout protection is
-available.
+near-identical frames do not dominate the retraining set. Keep held-out recordings
+out of the harvest and review candidate frames against hand-scored intervals.
 """
 from __future__ import annotations
 

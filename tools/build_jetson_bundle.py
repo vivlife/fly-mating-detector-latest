@@ -2,8 +2,7 @@
 """Build the current Jetson deployment folder and ZIP archive.
 
 The bundle contains the live package, launchers, current model, VS Code entrypoint,
-and operator documentation. Analysis and Windows-only harvesting tools remain in
-the source repository because the Jetson does not need them for a live experiment.
+and setup instructions.
 """
 
 from __future__ import annotations
@@ -23,8 +22,6 @@ DEFAULT_BUNDLE_NAME = "aviv_mating"
 
 ROOT_FILES = (
     "README.md",
-    "JETSON_START_HERE.md",
-    "PROJECT_MASTER_HANDOFF.md",
     "experiment_launcher.py",
     "simple.py",
     "custom_experiment.py",
@@ -45,14 +42,12 @@ ROOT_FILES = (
 
 TREE_PREFIXES = (
     ".vscode/",
-    "docs/",
     "mating_detector_v7/",
 )
 
 MODEL_FILES = (
     "models/NEWEST.pt",
     "models/NEWEST.pt.sha256",
-    "models/README.md",
 )
 
 

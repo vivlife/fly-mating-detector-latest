@@ -108,7 +108,7 @@ export FLY_MATING_STOP_TRAILING_SECONDS=60
 export FLY_MATING_AUTO_FPS=0
 export FLY_MATING_CAMERA_FPS=10
 
-PROFILE_NAME="${FLY_MATING_PROFILE_NAME:-custom_experiment}"
+PROFILE_NAME="${FLY_MATING_PROFILE_NAME:-mating detector}"
 echo "Launching $PROFILE_NAME from $DIR"
 echo "  pair model : ${FLY_MATING_MATING_MODEL:-choose in GUI}"
 echo "  FPS        : fixed 10"

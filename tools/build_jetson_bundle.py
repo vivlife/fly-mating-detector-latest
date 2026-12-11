@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """Build the current Jetson deployment folder and ZIP archive.
 
-The bundle contains the live package, launchers, current model, VS Code entrypoint,
-and setup instructions.
+The bundle contains the live package, Jetson launcher, model, and setup instructions.
 """
 
 from __future__ import annotations
@@ -22,14 +21,7 @@ DEFAULT_BUNDLE_NAME = "aviv_mating"
 
 ROOT_FILES = (
     "README.md",
-    "experiment_launcher.py",
-    "custom_experiment.py",
     "run_main.sh",
-)
-
-TREE_PREFIXES = (
-    ".vscode/",
-    "mating_detector_v7/",
 )
 
 MODEL_FILES = (
@@ -55,9 +47,7 @@ def _tracked_files() -> list[Path]:
 
     for relative_path in paths:
         path_text = relative_path.as_posix()
-        if relative_path in required or any(
-            path_text.startswith(prefix) for prefix in TREE_PREFIXES
-        ):
+        if relative_path in required or path_text.startswith("mating_detector_v7/"):
             selected.append(relative_path)
 
     missing = sorted(path.as_posix() for path in required - set(selected))

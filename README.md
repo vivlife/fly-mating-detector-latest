@@ -37,7 +37,9 @@ will use it by default when present.
 Use **During pulse on valid mating(s)** to choose which matings receive vibration.
 Enter `All` for every mating, `Every 2` for even numbers, or
 `All except every 2` for odd numbers. Set **During mating at (min)** to the time
-after mating onset.
+after mating onset. For vibration after mating ends, choose the mating numbers
+and delay in seconds under **After valid mating ends**. Set the optogenetic
+targets and timing separately.
 
 For overnight recordings, set **Run until stopped** to **Yes** in the GUI.
 To split video into three-hour files and stop recording below 5 GiB of free space,
@@ -46,18 +48,6 @@ launch with these settings.
 ```bash
 FLY_MATING_VIDEO_SEGMENT_S=10800 FLY_MATING_VIDEO_MIN_FREE_GB=5 bash run_main.sh
 ```
-
-### Presets
-
-Run any of these files with `python3` or from VS Code. Review the prefilled
-settings in the live window before starting.
-
-| File | Schedule |
-| --- | --- |
-| `custom_experiment.py` | Set up a protocol directly in the live window |
-| `vibration_30s_after_first_5_then_8min_into_6th.py` | Vibrate 30 seconds after each of the first five matings, then eight minutes into mating six |
-| `vibration_30s_after_each_except_8min_every_6th_overnight.py` | Repeat that six-mating schedule until stopped |
-| `six_mating_vibration_optional_opto.py` | Run one six-mating block with editable light settings |
 
 ## Replay a recording
 

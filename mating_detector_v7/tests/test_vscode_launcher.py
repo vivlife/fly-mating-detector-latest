@@ -3,7 +3,6 @@
 import importlib.util
 import json
 from pathlib import Path
-import pytest
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
@@ -38,36 +37,15 @@ def test_experiment_launcher_uses_selected_shell_profile_and_python():
     assert environment["PATH"] == "/usr/bin"
 
 
-@pytest.mark.parametrize(
-    ("python_launcher", "shell_profile"),
-    (
-        ("custom_experiment.py", "run_main.sh"),
-        (
-            "vibration_30s_after_first_5_then_8min_into_6th.py",
-            "vibration_30s_after_first_5_then_8min_into_6th.sh",
-        ),
-        (
-            "vibration_30s_after_each_except_8min_every_6th_overnight.py",
-            "vibration_30s_after_each_except_8min_every_6th_overnight.sh",
-        ),
-        (
-            "six_mating_vibration_optional_opto.py",
-            "six_mating_vibration_optional_opto.sh",
-        ),
-    ),
-)
-def test_each_python_experiment_calls_its_named_shell_profile(
-    python_launcher,
-    shell_profile,
-):
-    python_path = PROJECT_ROOT / python_launcher
-    shell_path = PROJECT_ROOT / shell_profile
+def test_custom_experiment_uses_main_launcher():
+    python_path = PROJECT_ROOT / "custom_experiment.py"
+    shell_path = PROJECT_ROOT / "run_main.sh"
 
     assert python_path.is_file()
     assert shell_path.is_file()
     source = python_path.read_text(encoding="utf-8")
     assert "run_profile" in source
-    assert f'"{shell_profile}"' in source
+    assert '"run_main.sh"' in source
 
 
 def test_vscode_play_configuration_runs_the_open_experiment_file():
@@ -94,40 +72,3 @@ def test_old_ambiguous_experiment_filenames_are_not_present():
     )
 
     assert not any((PROJECT_ROOT / name).exists() for name in legacy_names)
-
-
-def test_click_to_run_profiles_do_not_pause_for_terminal_questions():
-    shell_profiles = (
-        "vibration_30s_after_first_5_then_8min_into_6th.sh",
-        "vibration_30s_after_each_except_8min_every_6th_overnight.sh",
-        "six_mating_vibration_optional_opto.sh",
-    )
-
-    for shell_profile in shell_profiles:
-        launcher = (PROJECT_ROOT / shell_profile).read_text(encoding="utf-8")
-        assert "read -r" not in launcher
-
-
-def test_single_and_overnight_six_mating_profiles_are_explicit():
-    single = (
-        PROJECT_ROOT / "vibration_30s_after_first_5_then_8min_into_6th.sh"
-    ).read_text(encoding="utf-8")
-    overnight = (
-        PROJECT_ROOT
-        / "vibration_30s_after_each_except_8min_every_6th_overnight.sh"
-    ).read_text(encoding="utf-8")
-
-    assert "FLY_MATING_DEFAULT_RUN_UNTIL_STOPPED=0" in single
-    assert "FLY_MATING_STOP_AFTER_MATINGS=6" in single
-    assert "FLY_MATING_DEFAULT_POST_MATING_VIBRATION_MATINGS=1-5" in single
-    assert "FLY_MATING_DEFAULT_DURING_VIBRATION_MATINGS=6" in single
-
-    assert "FLY_MATING_DEFAULT_RUN_UNTIL_STOPPED=1" in overnight
-    assert "FLY_MATING_STOP_AFTER_MATINGS=0" in overnight
-    assert (
-        'FLY_MATING_DEFAULT_POST_MATING_VIBRATION_MATINGS="All except every 6"'
-        in overnight
-    )
-    assert (
-        'FLY_MATING_DEFAULT_DURING_VIBRATION_MATINGS="Every 6"' in overnight
-    )

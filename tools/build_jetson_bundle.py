@@ -24,13 +24,7 @@ ROOT_FILES = (
     "README.md",
     "experiment_launcher.py",
     "custom_experiment.py",
-    "vibration_30s_after_first_5_then_8min_into_6th.py",
-    "vibration_30s_after_each_except_8min_every_6th_overnight.py",
-    "six_mating_vibration_optional_opto.py",
     "run_main.sh",
-    "vibration_30s_after_first_5_then_8min_into_6th.sh",
-    "vibration_30s_after_each_except_8min_every_6th_overnight.sh",
-    "six_mating_vibration_optional_opto.sh",
 )
 
 TREE_PREFIXES = (

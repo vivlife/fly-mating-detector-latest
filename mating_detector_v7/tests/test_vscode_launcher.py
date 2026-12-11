@@ -89,16 +89,6 @@ def test_vscode_play_configuration_runs_the_open_experiment_file():
     assert configuration["version"] == "0.2.0"
     assert configuration["configurations"][0]["program"] == "${file}"
     assert configuration["configurations"][0]["cwd"] == "${workspaceFolder}"
-    assert configuration["configurations"][1]["program"] == (
-        "${workspaceFolder}/simple.py"
-    )
-
-
-def test_simple_setup_is_a_top_level_play_launcher():
-    source = (PROJECT_ROOT / "simple.py").read_text(encoding="utf-8")
-
-    assert "class SimpleProtocolWindow" in source
-    assert 'run_profile("run_main.sh")' in source
 
 
 def test_old_ambiguous_experiment_filenames_are_not_present():

@@ -9,15 +9,6 @@
       "cwd": "${workspaceFolder}",
       "console": "integratedTerminal",
       "justMyCode": false
-    },
-    {
-      "name": "Open simple experiment setup",
-      "type": "debugpy",
-      "request": "launch",
-      "program": "${workspaceFolder}/simple.py",
-      "cwd": "${workspaceFolder}",
-      "console": "integratedTerminal",
-      "justMyCode": false
     }
   ]
 }

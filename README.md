@@ -14,24 +14,19 @@ unzip the Jetson deployment package into a new folder. Both include the
 
 Use the Jetson’s Python environment with compatible builds of PyTorch and
 Ultralytics. It also needs OpenCV, NumPy, pandas, Pillow, pyserial, openpyxl, and
-Tkinter. From the project folder, check the environment and launch the setup window:
+Tkinter. From the project folder, check the environment and open the experiment window.
 
 ```bash
 python3 -c "import cv2, numpy, pandas, PIL, serial, openpyxl, tkinter, torch, ultralytics"
-python3 simple.py
+bash run_main.sh
 ```
 
-You can also open `simple.py` in VS Code, select the Jetson’s Python interpreter,
-and click **Run Python File**.
-
-1. Choose a control or set the mating numbers and times for stimulation. Control
-   mode turns off both vibration and light.
-2. In the live window, check the **Mating** model field and click **Load**. Click
+1. Check the **Mating** model field and click **Load**. Click
    **Start Stream**, check the camera image, and use **Fly Length** to calibrate.
-3. Name the experiment, choose where to save it, and review the schedule and
-   stop condition. Check that the camera and any stimulus hardware work before
-   starting an experiment.
-4. Click **Start Experiment**. When you’re done, click **Stop & Save** and wait for
+2. Name the experiment and choose where to save it. Set the mating numbers and
+   times for stimulation, and choose when the session should end. For control
+   trials, set both **Vibrations** and **Optogenetics** to **No**.
+3. Click **Start Experiment**. When you’re done, click **Stop & Save** and wait for
    the final save message. Keep the video, log, JSON summary, and Excel file together.
 
 The live launchers request 640 × 480 MJPEG at 10 FPS and leave exposure, gain, and

@@ -23,7 +23,6 @@ DEFAULT_BUNDLE_NAME = "aviv_mating"
 ROOT_FILES = (
     "README.md",
     "experiment_launcher.py",
-    "simple.py",
     "custom_experiment.py",
     "vibration_30s_after_first_5_then_8min_into_6th.py",
     "vibration_30s_after_each_except_8min_every_6th_overnight.py",

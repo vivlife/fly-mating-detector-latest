@@ -23,7 +23,7 @@ def test_experiment_launcher_uses_selected_shell_profile_and_python():
     selected_python = PROJECT_ROOT / "test-python"
 
     command, working_directory, environment = launcher.build_launch(
-        "vibration_8min_into_every_mating.sh",
+        "run_main.sh",
         project_root=PROJECT_ROOT,
         python_executable=str(selected_python),
         base_environment={"PATH": "/usr/bin"},
@@ -31,7 +31,7 @@ def test_experiment_launcher_uses_selected_shell_profile_and_python():
 
     assert command == [
         "bash",
-        str(PROJECT_ROOT / "vibration_8min_into_every_mating.sh"),
+        str(PROJECT_ROOT / "run_main.sh"),
     ]
     assert working_directory == PROJECT_ROOT
     assert environment["FLY_MATING_PYTHON"] == str(selected_python)
@@ -49,18 +49,6 @@ def test_experiment_launcher_uses_selected_shell_profile_and_python():
         (
             "vibration_30s_after_each_except_8min_every_6th_overnight.py",
             "vibration_30s_after_each_except_8min_every_6th_overnight.sh",
-        ),
-        (
-            "vibration_8min_into_odd_matings.py",
-            "vibration_8min_into_odd_matings.sh",
-        ),
-        (
-            "vibration_8min_into_even_matings.py",
-            "vibration_8min_into_even_matings.sh",
-        ),
-        (
-            "vibration_8min_into_every_mating.py",
-            "vibration_8min_into_every_mating.sh",
         ),
         (
             "six_mating_vibration_optional_opto.py",
@@ -112,9 +100,6 @@ def test_click_to_run_profiles_do_not_pause_for_terminal_questions():
     shell_profiles = (
         "vibration_30s_after_first_5_then_8min_into_6th.sh",
         "vibration_30s_after_each_except_8min_every_6th_overnight.sh",
-        "vibration_8min_into_odd_matings.sh",
-        "vibration_8min_into_even_matings.sh",
-        "vibration_8min_into_every_mating.sh",
         "six_mating_vibration_optional_opto.sh",
     )
 

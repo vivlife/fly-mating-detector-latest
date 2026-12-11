@@ -154,24 +154,3 @@ def test_zero_segment_interval_preserves_the_original_single_file_name(
     assert calls == [filepath]
     assert recorder.first_output_filepath() == filepath
     assert recorder.stop(1.0) is True
-
-
-def test_every_mating_launcher_pins_manual_all_matings_and_three_hour_segments():
-    launcher = (
-        Path(__file__).resolve().parents[2]
-        / "vibration_8min_into_every_mating.sh"
-    ).read_text(encoding="utf-8")
-
-    expected_settings = (
-        "FLY_MATING_PROFILE_NAME=vibration_8min_into_every_mating",
-        "FLY_MATING_DEFAULT_RUN_UNTIL_STOPPED=1",
-        "FLY_MATING_STOP_AFTER_MATINGS=0",
-        "FLY_MATING_DEFAULT_DURING_VIBRATION_MIN=8",
-        "FLY_MATING_DEFAULT_DURING_VIBRATION_MATINGS=All",
-        "FLY_MATING_DEFAULT_POST_MATING_VIBRATIONS=0",
-        "FLY_MATING_DEFAULT_OPTOGENETICS=0",
-        "FLY_MATING_VIDEO_SEGMENT_S=10800",
-        "FLY_MATING_VIDEO_MIN_FREE_GB=5",
-    )
-    for setting in expected_settings:
-        assert setting in launcher
